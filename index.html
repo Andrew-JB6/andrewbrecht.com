@@ -18,12 +18,24 @@
   {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": "https://andrewbrecht.com/#person",
     "name": "Andrew Brecht",
     "jobTitle": "Pilot & Entrepreneur",
     "url": "https://andrewbrecht.com/",
     "email": "contact@andrewbrecht.com",
     "telephone": "+17606852925",
-    "sameAs": ["https://www.linkedin.com/in/andrewjbrecht"]
+    "sameAs": [
+      "https://www.linkedin.com/in/andrewjbrecht",
+      "https://tarmactime.com/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Tarmac Time",
+      "url": "https://tarmactime.com/",
+      "founder": {
+        "@id": "https://andrewbrecht.com/#person"
+      }
+    }
   }
   </script>
 </head>
@@ -48,6 +60,8 @@
     </header>
 
     <p class="bio">Commercial Pilot (single-engine, multi-engine, instrument), Advanced and Instrument Ground Instructor, Embry-Riddle Aeronautical University Prescott, graduating June 2027.</p>
+
+    <p class="venture">Founder of <a href="https://tarmactime.com/" target="_blank" rel="noopener noreferrer">Tarmac Time</a>, a business aviation news and pilot jobs newsletter.</p>
 
     <ul class="actions">
       <li>
