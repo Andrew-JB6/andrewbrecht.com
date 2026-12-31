@@ -1,0 +1,605 @@
+/* Andrew Brecht — personal contact page
+   Matte black + metallic gold, to match the metal business card. */
+
+:root {
+  --black: #0b0b0b;
+  --black-soft: #141414;
+  --gold: #c9a24a;
+  --gold-bright: #e0bc6c;
+  --gold-dim: rgba(201, 162, 74, 0.42);
+  --gold-faint: rgba(201, 162, 74, 0.16);
+  --cream: #efe6d4;
+  --cream-dim: #cbbfa6;
+  --ink: #1a150c;
+  --serif: "Cormorant Garamond", "EB Garamond", "Palatino Linotype", Palatino, "Times New Roman", serif;
+  --sans: "Outfit", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/CormorantGaramond-VariableFont_wght.ttf") format("truetype");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Outfit";
+  src: url("/Outfit-VariableFont_wght.ttf") format("truetype");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--black);
+  color: var(--cream);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  font-family: var(--sans);
+  font-weight: 300;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, #1a1710 0%, var(--black) 58%),
+    var(--black);
+  color: var(--cream);
+}
+
+/* Subtle film grain so the black feels like a matte metal card, not a flat screen. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.page {
+  position: relative;
+  z-index: 2;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: max(1.75rem, env(safe-area-inset-top)) 1.4rem max(1.75rem, env(safe-area-inset-bottom));
+}
+
+.mark {
+  width: min(100%, 340px);
+  height: auto;
+  display: block;
+  margin: 0.15rem auto 1.15rem;
+}
+
+.mark img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.portrait {
+  width: 7.75rem;
+  aspect-ratio: 1;
+  margin: 0.15rem auto 1.45rem;
+  padding: 4px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.portrait picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+  display: block;
+  background: #161411;
+}
+
+.identity {
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.name {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.7rem, 7.3vw, 2.2rem);
+  letter-spacing: 0.13em;
+  line-height: 1.05;
+  color: var(--gold);
+  text-transform: uppercase;
+  font-variation-settings: "wght" 500;
+  white-space: nowrap;
+}
+
+@media (max-width: 340px) {
+  .name {
+    white-space: normal;
+    font-size: clamp(1.85rem, 11vw, 2.2rem);
+    letter-spacing: 0.14em;
+  }
+}
+
+.title {
+  margin-top: 0.62rem;
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.rule {
+  display: block;
+  width: 4.25rem;
+  height: 1px;
+  margin: 1.05rem auto 0;
+  background: var(--gold);
+  opacity: 0.7;
+  border: 0;
+}
+
+.bio {
+  text-align: center;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: var(--cream-dim);
+  max-width: 22.5rem;
+  margin: 0 auto 1.55rem;
+  font-variation-settings: "wght" 400;
+}
+
+.venture {
+  text-align: center;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--cream-dim);
+  max-width: 22.5rem;
+  margin: -0.85rem auto 1.55rem;
+  font-variation-settings: "wght" 400;
+}
+
+.venture a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.venture a:hover,
+.venture a:focus-visible {
+  color: var(--gold-bright);
+  outline: none;
+}
+
+.actions {
+  list-style: none;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--gold-dim);
+  background: var(--gold-faint);
+  color: var(--gold);
+  text-decoration: none;
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  -webkit-tap-highlight-color: rgba(201, 162, 74, 0.2);
+}
+
+.btn svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: rgba(201, 162, 74, 0.22);
+  border-color: var(--gold);
+  color: var(--gold-bright);
+  outline: none;
+}
+
+.btn:active {
+  background: rgba(201, 162, 74, 0.3);
+}
+
+.btn-primary {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  margin-top: 0.2rem;
+}
+
+.btn-primary svg {
+  stroke: currentColor;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background: var(--gold-bright);
+  border-color: var(--gold-bright);
+  color: var(--ink);
+}
+
+.feature {
+  width: 100%;
+  margin-top: 1.65rem;
+}
+
+.feature figure {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  border: 1px solid var(--gold-dim);
+  background: #161411;
+}
+
+.feature picture,
+.feature img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.site-foot {
+  margin-top: 1.55rem;
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(203, 191, 166, 0.45);
+}
+
+@media (min-width: 600px) {
+  .page {
+    max-width: 420px;
+    padding-top: 2.75rem;
+    padding-bottom: 2.75rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .page {
+    max-width: 560px;
+    padding: 3.5rem 1.75rem 3.25rem;
+  }
+
+  .mark {
+    width: min(100%, 440px);
+    margin-bottom: 1.4rem;
+  }
+
+  .portrait {
+    width: 9.5rem;
+    margin-bottom: 1.7rem;
+  }
+}
+
+/* Resume page — in-page resume, same dark/gold language as the contact page. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.page.page-resume {
+  max-width: 44rem;
+  align-items: stretch;
+}
+
+.page-resume .mark {
+  margin-left: auto;
+  margin-right: auto;
+}
+.resume {
+  width: 100%;
+  margin: 0;
+}
+
+.resume-contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  text-align: center;
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  color: var(--cream-dim);
+  margin: 0 0 1.75rem;
+}
+
+.resume-contact a {
+  color: var(--gold);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.resume-contact a:hover,
+.resume-contact a:focus-visible {
+  color: var(--gold-bright);
+  outline: none;
+}
+
+.resume-dot {
+  color: var(--gold-dim);
+}
+
+.resume-section {
+  display: grid;
+  grid-template-columns: 7.25rem minmax(0, 1fr);
+  gap: 0.35rem 1.25rem;
+  padding: 1.2rem 0;
+  border-top: 1px solid var(--gold-dim);
+}
+
+.resume-section:last-child {
+  border-bottom: 1px solid var(--gold-dim);
+  padding-bottom: 1.4rem;
+}
+
+.resume-section h2 {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.resume-heading-stack span {
+  display: block;
+}
+
+.resume-heading-stack.resume-heading-honors span::before {
+  content: none;
+}
+
+.resume-body {
+  min-width: 0;
+}
+
+.resume-entry + .resume-entry {
+  margin-top: 1.15rem;
+}
+
+.resume-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem 1.25rem;
+}
+
+.resume-role {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  color: var(--cream);
+}
+
+.resume-detail {
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--cream-dim);
+}
+
+.resume-when {
+  flex-shrink: 0;
+  text-align: right;
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  color: var(--gold-bright);
+  white-space: nowrap;
+}
+
+.resume-entry ul {
+  list-style: none;
+  margin-top: 0.3rem;
+}
+
+.resume-entry li {
+  position: relative;
+  padding-left: 0.95rem;
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--cream-dim);
+}
+
+.resume-entry li + li {
+  margin-top: 0.15rem;
+}
+
+.resume-entry li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.resume-subrole {
+  font-weight: 500;
+  color: var(--cream);
+}
+
+.resume-entry li ul {
+  margin-top: 0.15rem;
+}
+
+.resume-entry li li {
+  padding-left: 0.9rem;
+}
+
+.resume-entry li li::before {
+  content: "◦";
+  color: var(--gold-bright);
+}
+
+.resume-flight {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(14.5rem, 17.5rem);
+  gap: 1rem 1.5rem;
+  align-items: start;
+}
+
+.resume-certs {
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--cream-dim);
+}
+
+.resume-certs-label {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 0.15rem;
+}
+
+.resume-hours {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  color: var(--cream);
+  background: var(--gold-faint);
+}
+
+.resume-hours th,
+.resume-hours td {
+  padding: 0.38rem 0.65rem;
+  border: 1px solid var(--gold-dim);
+  text-align: left;
+  font-weight: 300;
+}
+
+.resume-hours th {
+  font-weight: 400;
+  color: var(--cream-dim);
+}
+
+.resume-hours td {
+  width: 4.25rem;
+  text-align: right;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--cream);
+}
+
+@media (max-width: 700px) {
+  .page.page-resume {
+    max-width: 44rem;
+  }
+
+  .resume-section {
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+    padding: 1.15rem 0;
+  }
+
+  .resume-heading-stack span {
+    display: inline;
+  }
+
+  .resume-heading-stack.resume-heading-honors span::before {
+    content: "& ";
+  }
+
+  .resume-flight {
+    grid-template-columns: 1fr;
+  }
+
+  .resume-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+  }
+
+  .resume-when {
+    text-align: left;
+    white-space: normal;
+    font-weight: 400;
+    color: var(--gold);
+  }
+}
+
+@media (min-width: 900px) {
+  .page.page-resume {
+    max-width: 52rem;
+    padding: 3.5rem 1.75rem 3.25rem;
+  }
+}

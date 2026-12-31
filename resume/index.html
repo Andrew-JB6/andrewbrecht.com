@@ -3,27 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b0b0b">
+  <meta name="theme-color" content="#0a0a0a">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Resume of Andrew Brecht, Pilot &amp; Entrepreneur. Embry-Riddle Aeronautical University Prescott.">
   <title>Resume · Andrew Brecht · Pilot &amp; Entrepreneur</title>
   <link rel="canonical" href="https://andrewbrecht.com/resume/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <main class="page page-resume">
-    <picture class="mark">
-      <source type="image/svg+xml" srcset="/logo-jet-tarmac.svg">
-      <img src="/logo-jet-tarmac.png" width="800" height="566" alt="Business jet with a contrail">
-    </picture>
+    <a class="back" href="/">← Back</a>
 
-    <header class="identity">
-      <h1 class="name">Andrew Brecht</h1>
-      <p class="title">Pilot &amp; Entrepreneur</p>
-      <hr class="rule">
-    </header>
+    <div class="resume-head">
+      <header class="identity">
+        <h1 class="name">Andrew Brecht</h1>
+        <p class="title">Pilot &amp; Entrepreneur</p>
+      </header>
+      <img class="mark" src="/logo-jet-gold.svg" width="100" height="71" alt="Business jet with a contrail">
+    </div>
 
     <article class="resume">
+      <!-- TODO(Andrew): pick one public email. This page uses the Gmail address (here and in
+           "Email me" at the bottom); the homepage and vCard use hi@andrewbrecht.com. -->
       <p class="resume-contact">
         <a href="tel:+17606852925">760-685-2925</a>
         <span class="resume-dot" aria-hidden="true">•</span>
@@ -31,6 +33,21 @@
         <span class="resume-dot" aria-hidden="true">•</span>
         <a href="https://andrewbrecht.com/">andrewbrecht.com</a>
       </p>
+
+      <ul class="actions">
+        <li>
+          <a class="btn btn-primary" href="Andrew-Brecht-Resume.pdf" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></svg>
+            Download PDF
+          </a>
+        </li>
+        <li>
+          <a class="btn" href="/andrew-brecht.vcf">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6.5 16c.7-2 4.3-2 5-2M15 10h3M15 14h3"/></svg>
+            Save contact
+          </a>
+        </li>
+      </ul>
 
       <section class="resume-section">
         <h2>Education</h2>
@@ -50,7 +67,7 @@
       </section>
 
       <section class="resume-section">
-        <h2 class="resume-heading-stack">Flight <span>Experience</span></h2>
+        <h2>Flight Experience</h2>
         <div class="resume-body resume-flight">
           <div class="resume-certs">
             <p class="resume-certs-label">Certificates and Ratings:</p>
@@ -76,16 +93,16 @@
       </section>
 
       <section class="resume-section">
-        <h2 class="resume-heading-stack">Work <span>History</span></h2>
+        <h2>Work History</h2>
         <div class="resume-body">
           <div class="resume-entry">
             <div class="resume-row">
-              <p class="resume-role">Social Chair – Alpha Omicron Alpha Honor Society</p>
-              <p class="resume-when">October 2026 – Current</p>
+              <p class="resume-role">Founder – <a href="https://tarmactime.com">Tarmac Time</a></p>
+              <!-- TODO(Andrew): add the start date, then regenerate the PDF:
+              <p class="resume-when">Month Year – Current</p> -->
             </div>
             <ul>
-              <li>Coordinate events for students to meet industry professionals</li>
-              <li>Coordinated a private airplane flight for 11 students</li>
+              <li>Built a pilot hiring platform that organizes jobs by flight time and links directly to employers.</li>
             </ul>
           </div>
 
@@ -99,6 +116,17 @@
               <li>Aid in building and executing the new-hire and onboarding process for incoming instructors</li>
               <li>Instruct private, instrument, commercial, and multi-engine students</li>
               <li>Ground school make-up instructor</li>
+            </ul>
+          </div>
+
+          <div class="resume-entry">
+            <div class="resume-row">
+              <p class="resume-role">Social Chair – Alpha Omicron Alpha Honor Society</p>
+              <p class="resume-when">October 2026 – Current</p>
+            </div>
+            <ul>
+              <li>Coordinate events for students to meet industry professionals</li>
+              <li>Coordinated a private airplane flight for 11 students</li>
             </ul>
           </div>
 
@@ -131,26 +159,16 @@
               <p class="resume-when">June 2020 – August 2024</p>
             </div>
             <ul>
-              <li>Landscaping (mowing, tree trimming, etc.)</li>
+              <li>Mowed lawns and trimmed trees.</li>
               <li>Implemented and repaired irrigation systems for lawns, fruit trees, and gardens</li>
               <li>Maintained and repaired a variety of mechanical equipment (tractors, cars, off-road vehicles)</li>
-            </ul>
-          </div>
-
-          <div class="resume-entry">
-            <div class="resume-row">
-              <p class="resume-role">Pacific Swim Instructor/Camp Leader</p>
-              <p class="resume-when">June 2024 – August 2024</p>
-            </div>
-            <ul>
-              <li>Helped coordinate swim camp activities and manage campers</li>
             </ul>
           </div>
         </div>
       </section>
 
       <section class="resume-section">
-        <h2 class="resume-heading-stack resume-heading-honors">Honors <span>Activities</span></h2>
+        <h2>Honors &amp; Activities</h2>
         <div class="resume-body">
           <div class="resume-entry">
             <div class="resume-row">
@@ -191,17 +209,26 @@
                   <li>Led a flight through leadership growth and marching drills, gave presentations, and applied myself to allow for smooth operation of the squadron</li>
                 </ul>
               </li>
-              <li>
-                <span class="resume-subrole">Flight Sergeant</span>
-                <ul>
-                  <li>Aided the Flight Commander in the tasks at hand and supported the members in the squadron</li>
-                </ul>
-              </li>
             </ul>
           </div>
         </div>
       </section>
     </article>
+
+    <ul class="actions">
+      <li>
+        <a class="btn btn-primary" href="/andrew-brecht.vcf">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6.5 16c.7-2 4.3-2 5-2M15 10h3M15 14h3"/></svg>
+          Save contact
+        </a>
+      </li>
+      <li>
+        <a class="btn" href="mailto:andrew.3br@gmail.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+          Email me
+        </a>
+      </li>
+    </ul>
 
     <p class="site-foot">andrewbrecht.com</p>
   </main>
