@@ -249,7 +249,8 @@ a:focus-visible {
   margin-top: 28px;
 }
 
-.page-home .actions li:first-child {
+.page-home .actions li:first-child,
+.page-home .actions li:last-child:nth-child(even) {
   grid-column: 1 / -1;
 }
 
